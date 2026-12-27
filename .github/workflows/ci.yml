@@ -1,0 +1,37 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install uv==0.13.9
+      - run: uv sync --locked
+      - run: uv run --locked ruff check .
+      - run: uv run --locked ruff format --check .
+      - run: uv run --locked pytest -q
+      - run: |
+          uv run --locked python -m compileall -q src
+          uv run --locked python -m insightflow.cli --help
+          uv run --locked python -m insightflow.cli demo --dry-run --output data/demo.json
+          uv run --locked python -m insightflow.cli analyze fixtures/demo.csv --dry-run --output data/analyze.json
+          cmp data/demo.json data/analyze.json
+          uv run --locked python -m insightflow.cli analyze fixtures/demo.xlsx --dry-run --output data/analyze-xlsx.json
+          python - <<'PYTHON'
+          import json
+          from pathlib import Path
+
+          def snapshot(name):
+              return json.loads(Path("data", name).read_text(encoding="utf-8"))["analysis"]
+
+          assert snapshot("analyze.json") == snapshot("analyze-xlsx.json")
+          PYTHON
+          uv build --no-sources
+      - run: docker compose config --quiet
+      - run: docker build -t insightflow-ci .
+      - run: docker run --rm --network none insightflow-ci python -m insightflow.cli demo --dry-run
