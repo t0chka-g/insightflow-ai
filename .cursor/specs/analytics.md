@@ -56,7 +56,7 @@
 
 `Metric`: id (стабильный в пределах отчёта), name, sku or store, period, value or null, unit, formula_id, coverage, assumptions, unavailable_reason. `Signal`: id (например `MUG-12:CRITICAL_STOCK` с безопасным каноническим кодированием), sku, code, severity, metric_refs, threshold, period, fallback_action_id, limitations. Не присваивать случайный score без бизнес-смысла.
 
-Сортировка: critical до warning; внутри severity фиксированный порядок OUT_OF_STOCK → CRITICAL_STOCK → LOW_STOCK → CRITICAL_DRR → HIGH_DRR → AD_WITHOUT_SALES → SALES_DROP → REVENUE_DROP → NO_SALES (severity сортируется первой); затем SKU. Отчёт группирует сигналы по SKU, показывает до 5 SKU с наивысшим приоритетом; если скрыты другие critical SKU, указать число и дать «Все сигналы». Полная детализация сохраняет все причины, не дублирует одно действие без необходимости. Если сигналов нет — честно «по доступным показателям отклонений не найдено».
+Сортировка: critical до warning; внутри severity фиксированный порядок OUT_OF_STOCK → CRITICAL_STOCK → LOW_STOCK → CRITICAL_DRR → HIGH_DRR → AD_WITHOUT_SALES → SALES_DROP → REVENUE_DROP → NO_SALES (severity сортируется первой); затем SKU. Сводка показывает основной сигнал для первых трёх SKU. Если за пределами списка остались критические товары, указывает их число и ведёт в «Все сигналы». Если все критические товары уже видны, можно отдельно показать одно дневное падение по другому SKU, предпочитая заказы, величину снижения и затем SKU. Полная детализация сохраняет все причины, не дублирует одно действие без необходимости. Если сигналов нет — честно «по доступным показателям отклонений не найдено».
 
 ## 4. What-if инструмент
 

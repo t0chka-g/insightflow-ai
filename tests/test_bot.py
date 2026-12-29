@@ -170,6 +170,8 @@ async def test_bot_invalid_upload_confirm_cancel_and_delivery_error(bot):
     assert bot.repo.report(1) is None
     bot.payload = DEMO.read_bytes()
     await bot.feed(file="demo.csv")
+    assert "Дата ← date" in bot.messages[-1]
+    assert "Расходы на рекламу 42/45" in bot.messages[-1]
     bot.failure = True
     await bot.click("Анализировать · RUB")
     assert "через /last" in bot.messages[-1]

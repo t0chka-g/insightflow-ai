@@ -31,3 +31,7 @@ For AI evaluation use a small golden set of at least 8 questions/scenarios: know
 LIVE1: configure private bot via BotFather, allow tester ID, obtain chat ID safely, set env and run bot. Send real demo CSV and XLSX, confirm mapping, receive actual summary; run /demo; open history and export. With model key enabled, ask one grounded question and inspect answer; disable key and verify fallback. CLI --send is an additional reproduction route. Record observed result, not tokens or personal data. If external network/keys unavailable, mark unverified. Never claim real sending based on mocks.
 
 LIVE2: user records 2–3 minute voice screencast: show upload → detection → actual Telegram summary → one follow-up → Excel briefly; explain why deterministic rules + LLM, validation, limitations, and a real alternative considered or tested. Do not fake screen recording. Include script in `docs/demo_script.md`; only owner submits it.
+
+### Проверка реального AI по запросу
+
+Запуск `uv run --locked pytest --live-llm -m live_llm -q -s` использует настроенную модель только на синтетическом демо. Он проверяет схему сводки и восемь вопросов, включая цифры, пропуски и отказ от чужих данных. Детерминированный fallback не засчитывается как валидированный ответ провайдера. Обычный pytest оставляет сетевые проверки выключенными.

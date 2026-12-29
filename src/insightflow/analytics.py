@@ -304,7 +304,8 @@ def detect(sku, group, refs, settings, no_sales):
             add("CRITICAL_DRR", ("drr",), f"> {settings.drr_critical_pct}%")
         elif drr > settings.drr_warning_pct:
             add("HIGH_DRR", ("drr",), f"> {settings.drr_warning_pct}%")
-    if group["orders"].value == 0 and (group["ad_spend"].value or 0) > 0:
+    spend = group["ad_spend"].value
+    if group["orders"].value == 0 and spend is not None and spend > 0:
         add(
             "AD_WITHOUT_SALES",
             ("ad_spend", "orders"),

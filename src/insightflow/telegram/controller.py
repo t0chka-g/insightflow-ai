@@ -16,7 +16,14 @@ from insightflow.ingestion import ALIASES, ImportError, csv_dataset, inspect, la
 from insightflow.models import Settings
 from insightflow.service import Slots, create_report, work
 from insightflow.spreadsheets import read_table, sheets
-from insightflow.telegram.ui import BACK, MENU, SETTING_NAMES, keyboard, report_keyboard
+from insightflow.telegram.ui import (
+    BACK,
+    FIELD_NAMES,
+    MENU,
+    SETTING_NAMES,
+    keyboard,
+    report_keyboard,
+)
 from insightflow.text import chunks, details, summary
 
 LOG = logging.getLogger(__name__)
@@ -305,14 +312,17 @@ class Controller:
         data = upload.dataset
         q = data.quality
         first, last = data.period
-        fields = "\n".join(f"{key} ← {value}" for key, value in data.mapping.items())
+        fields = "\n".join(f"{FIELD_NAMES[key]} ← {value}" for key, value in data.mapping.items())
         missing = [
-            f"{key} {q.coverage[key]}/{q.accepted}"
+            f"{FIELD_NAMES[key]} {q.coverage[key]}/{q.accepted}"
             for key in ("ad_spend", "stock", "units_sold", "ad_revenue")
             if q.coverage[key] < q.accepted
         ]
+        source = upload.source
+        if upload.sheet:
+            source += f" · лист {label(upload.sheet)}"
         text = (
-            f"Проверьте структуру · {upload.source}\n{first} — {last} · {data.currency} · "
+            f"Проверьте структуру · {source}\n{first} — {last} · {data.currency} · "
             f"{len({r.sku for r in data.rows})} SKU · {q.accepted}/{q.read} строк принято\n\n{fields}"
         )
         if missing:

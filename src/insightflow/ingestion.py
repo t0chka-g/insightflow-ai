@@ -130,8 +130,6 @@ def inspect(table, header_row=None):
     for number, cells in table:
         if number == header_row:
             headers = tuple(clean("" if cell is None else cell) for cell in cells)
-            width = max((len(row) for i, row in table if i >= number), default=len(headers))
-            headers += ("",) * (width - len(headers))
             if any(len(name) > 128 for name in headers):
                 raise ImportError("Заголовок столбца длиннее 128 символов")
             return header_row, headers, recognize(headers)
@@ -249,7 +247,19 @@ def normalize(
     if ignored:
         remarks.append("Неиспользуемые столбцы: " + ", ".join(ignored))
     numeric_sku = False
+    delimited = PurePath(source).suffix.lower() in {".csv", ".tsv"}
     for number, cells in raw:
+        extra = cells[len(headers) :]
+        if extra and (delimited or any(map(nonblank, extra))):
+            error_count += 1
+            if len(errors) < 10:
+                hint = (
+                    "Проверьте разделитель и кавычки вокруг чисел с запятой"
+                    if delimited
+                    else "Добавьте заголовки для заполненных столбцов"
+                )
+                errors.append(f"Строка {number}: больше столбцов, чем в заголовке. {hint}")
+            continue
         values = {}
         row_invalid = False
         for key, index in selected.items():

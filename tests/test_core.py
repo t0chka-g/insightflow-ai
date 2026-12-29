@@ -157,3 +157,17 @@ def test_header_detection_does_not_discard_earlier_sales():
     source = b"2026-01-01,A,1,100\ndate,sku,orders,revenue\n2026-01-02,A,2,200"
     with pytest.raises(ImportError, match="Строка 1"):
         csv_dataset(source, "sales.csv")
+
+
+def test_csv_rejects_record_that_shifts_amounts_past_the_header():
+    source = b"date,sku,orders,revenue,ad_spend,stock\n2026-01-01,A,1,100,50,5,20"
+    with pytest.raises(ImportError, match=r"Строка 2.*больше столбцов"):
+        csv_dataset(source, "sales.csv")
+
+
+def test_csv_accepts_quoted_decimal_and_omitted_optional_tail():
+    source = b'date,sku,orders,revenue,ad_spend,stock\n2026-01-01,A,1,"100,50",5'
+    (row,) = csv_dataset(source, "sales.csv").rows
+    assert row.revenue == Decimal("100.50")
+    assert row.ad_spend == 5
+    assert row.stock is None

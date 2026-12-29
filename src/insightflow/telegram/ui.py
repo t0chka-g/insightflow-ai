@@ -7,6 +7,18 @@ MENU = (
     (("Помощь", "m:help"),),
 )
 BACK = (("В меню", "m:start"),)
+FIELD_NAMES = {
+    "date": "Дата",
+    "sku": "Артикул",
+    "orders": "Заказы",
+    "revenue": "Выручка",
+    "ad_spend": "Расходы на рекламу",
+    "stock": "Остаток",
+    "units_sold": "Продано единиц",
+    "product_name": "Название",
+    "category": "Категория",
+    "ad_revenue": "Выручка от рекламы",
+}
 SETTING_NAMES = {
     "drr_warning_pct": "ДРР: внимание, %",
     "drr_critical_pct": "ДРР: критический, %",

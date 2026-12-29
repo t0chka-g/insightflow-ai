@@ -6,7 +6,7 @@ from tempfile import NamedTemporaryFile
 
 from insightflow.analytics import analyze
 from insightflow.config import CURRENCIES, DEMO, MAX_BYTES, config
-from insightflow.ingestion import ImportError, inspect, normalize
+from insightflow.ingestion import ImportError, inspect, normalize, text_table
 from insightflow.models import Advice
 from insightflow.text import summary
 
@@ -76,17 +76,22 @@ async def run(args):
         for k in ("currency", "header_row", "date_format", "year")
         if hasattr(args, k)
     }
-    from insightflow.spreadsheets import read_table, sheets
-
     data = read_limited(path)
-    options_sheets = sheets(data, path.name)
     sheet = getattr(args, "sheet", None)
-    if sheet not in options_sheets:
-        if sheet is None and len(options_sheets) == 1:
-            sheet = options_sheets[0]
-        else:
-            raise ImportError("Укажите --sheet: " + ", ".join(str(s) for s in options_sheets))
-    table, warnings = read_table(data, path.name, sheet)
+    if path.suffix.lower() in {".csv", ".tsv"}:
+        if sheet is not None:
+            raise ImportError("--sheet применяется к файлам Excel")
+        table, warnings = text_table(data, path.suffix.lower()), ()
+    else:
+        from insightflow.spreadsheets import read_table, sheets
+
+        options_sheets = sheets(data, path.name)
+        if sheet not in options_sheets:
+            if sheet is None and len(options_sheets) == 1:
+                sheet = options_sheets[0]
+            else:
+                raise ImportError("Укажите --sheet: " + ", ".join(options_sheets))
+        table, warnings = read_table(data, path.name, sheet)
     edits = {}
     if mapping_path:
         mapping = json.loads(read_limited(mapping_path))
