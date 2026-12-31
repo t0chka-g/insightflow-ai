@@ -1,0 +1,13 @@
+services:
+  bot:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - insightflow_data:/data
+    restart: "no"
+volumes:
+  insightflow_data:

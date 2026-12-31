@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="510" viewBox="0 0 1040 510" role="img" aria-labelledby="title desc">
+  <title id="title">Архитектура InsightFlow AI</title>
+  <desc id="desc">Таблица проходит валидацию и анализ Python. Результат сохраняется в SQLite и рендерится для Telegram или CLI. Внешний AI опционально получает агрегаты и одобренные результаты инструментов.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#52778b"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#c8dce2;stroke-width:1.5}.main{fill:#e2f2ef;stroke:#8abfb4}.title{font:bold 31px 'DejaVu Sans',sans-serif;fill:#12354a}
+      .label{font:bold 16px 'DejaVu Sans',sans-serif;fill:#12354a}.note{font:13px 'DejaVu Sans',sans-serif;fill:#3e6074}
+      .line{stroke:#52778b;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1040" height="510" rx="18" fill="#f3f8fa"/>
+  <text class="title" x="38" y="52">InsightFlow AI</text>
+  <text class="note" x="40" y="78">От выгрузки магазина до отчёта менеджера</text>
+  <rect class="box" x="40" y="112" width="210" height="106" rx="12"/>
+  <text class="label" x="58" y="144">Дневная выгрузка</text>
+  <text class="note" x="58" y="171">CSV / TSV / XLS / XLSX</text>
+  <text class="note" x="58" y="193">Через Telegram или CLI</text>
+  <rect class="box" x="290" y="112" width="210" height="106" rx="12"/>
+  <text class="label" x="308" y="144">Проверка таблицы</text>
+  <text class="note" x="308" y="171">Лист, поля и валюта</text>
+  <text class="note" x="308" y="193">Качество и покрытие</text>
+  <rect class="box main" x="540" y="112" width="210" height="106" rx="12"/>
+  <text class="label" x="558" y="144">Аналитика Python</text>
+  <text class="note" x="558" y="171">Метрики и приоритеты</text>
+  <text class="note" x="558" y="193">Действия по правилам</text>
+  <rect class="box" x="790" y="112" width="210" height="106" rx="12"/>
+  <text class="label" x="808" y="144">SQLite</text>
+  <text class="note" x="808" y="171">Снимки по владельцу</text>
+  <text class="note" x="808" y="193">История и настройки</text>
+  <path class="line" d="M250 166H286"/><path class="line" d="M500 166H536"/>
+  <path class="line" d="M750 166H786"/>
+  <rect class="box" x="290" y="290" width="210" height="106" rx="12" stroke-dasharray="6 4"/>
+  <text class="label" x="308" y="322">Опциональный AI</text>
+  <text class="note" x="308" y="349">Агрегаты по согласию</text>
+  <text class="note" x="308" y="371">Read-only инструменты</text>
+  <rect class="box main" x="540" y="290" width="210" height="106" rx="12"/>
+  <text class="label" x="558" y="322">Рендер отчёта</text>
+  <text class="note" x="558" y="349">Факты из Python</text>
+  <text class="note" x="558" y="371">Сводка, Excel и графики</text>
+  <rect class="box" x="790" y="290" width="210" height="106" rx="12"/>
+  <text class="label" x="808" y="322">Telegram / CLI</text>
+  <text class="note" x="808" y="349">Сводка в приватном чате</text>
+  <text class="note" x="808" y="371">Offline dry-run и JSON</text>
+  <path class="line" d="M645 218V286"/><path class="line" d="M750 343H786"/>
+  <path class="line" d="M899 218V252H714V286"/>
+  <path class="line" d="M540 343H504" stroke-dasharray="5 4" marker-start="url(#arrow)"/>
+  <path class="line" d="M592 218V250H397V286" stroke-dasharray="5 4"/>
+  <rect x="40" y="437" width="960" height="41" rx="9" fill="#e7f0f4"/>
+  <text class="note" x="58" y="462">Один Python-процесс бота · один SQLite · ручной запуск · offline CLI без внешних API</text>
+</svg>
